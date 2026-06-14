@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Deep Navy Dark Theme ── */
+    --background:        222 47% 7%;      /* #0f172a  page bg         */
+    --foreground:        213 31% 91%;     /* #e2e8f0  body text        */
+
+    --card:              217 33% 15%;     /* #1e293b  card surface      */
+    --card-foreground:   213 31% 91%;     /* #e2e8f0                   */
+
+    --popover:           217 33% 12%;     /* #172033  dropdown bg       */
+    --popover-foreground: 213 31% 91%;
+
+    --primary:           217 91% 60%;    /* #3b82f6  blue accent       */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary:         217 33% 18%;    /* #263348  hover surface      */
+    --secondary-foreground: 213 31% 91%;
+
+    --muted:             217 33% 12%;    /* #172033                    */
+    --muted-foreground:  215 20% 40%;    /* #475569  subdued text      */
+
+    --accent:            217 91% 20%;    /* #1e3a5f  blue tinted bg    */
+    --accent-foreground: 217 91% 70%;    /* #60a5fa  blue text on it   */
+
+    --destructive:       0 72% 51%;      /* #ef4444  red               */
+    --destructive-foreground: 0 0% 100%;
+
+    --border:            217 33% 22%;    /* #334155                    */
+    --input:             217 33% 22%;    /* #334155                    */
+    --ring:              217 91% 60%;    /* #3b82f6                    */
+
+    --radius:            0.75rem;
+
+    /* ── Semantic status colours ── */
+    --success:           142 72% 29%;    /* #166534  */
+    --success-foreground: 142 72% 70%;   /* #4ade80  */
+    --success-bg:        142 72% 10%;    /* #14532d  */
+
+    --warning:           38 92% 50%;     /* #f59e0b  */
+    --warning-foreground: 38 92% 65%;    /* #fbbf24  */
+    --warning-bg:        30 80% 14%;     /* #422006  */
+
+    --info:              217 91% 60%;    /* #3b82f6  */
+    --info-foreground:   217 91% 70%;    /* #60a5fa  */
+    --info-bg:           217 91% 20%;    /* #1e3a5f  */
+
+    --danger:            0 72% 51%;      /* #ef4444  */
+    --danger-foreground: 0 72% 71%;      /* #f87171  */
+    --danger-bg:         0 72% 16%;      /* #450a0a  */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Scrollbar styling to match dark theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  /* ── Card variants ── */
+  .card-base {
+    @apply bg-card border border-border rounded-xl;
+  }
+  .card-shadow {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .card-shadow-lg {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.25), 0 10px 40px rgba(0,0,0,0.3);
+  }
+  .card-glow-blue {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3),
+                0 4px 24px hsl(var(--primary) / 0.08);
+  }
+
+  /* ── Status badges ── */
+  .badge-approved {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: hsl(var(--success-bg));
+    color: hsl(var(--success-foreground));
+  }
+  .badge-pending {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: hsl(var(--warning-bg));
+    color: hsl(var(--warning-foreground));
+  }
+  .badge-rejected {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: hsl(var(--danger-bg));
+    color: hsl(var(--danger-foreground));
+  }
+  .badge-disbursed {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: hsl(var(--info-bg));
+    color: hsl(var(--info-foreground));
+  }
+  .badge-review {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: hsl(var(--warning-bg));
+    color: hsl(var(--warning-foreground));
+  }
+
+  /* ── Sidebar nav item ── */
+  .nav-item {
+    @apply flex items-center gap-2.5 px-4 py-2.5 text-sm text-muted-foreground
+           cursor-pointer transition-colors duration-150;
+  }
+  .nav-item:hover {
+    background: hsl(var(--secondary));
+    color: hsl(var(--foreground));
+  }
+  .nav-item.active {
+    background: hsl(var(--info-bg));
+    color: hsl(var(--info-foreground));
+    border-right: 2px solid hsl(var(--primary));
+  }
+
+  /* ── Stat card accent corner ── */
+  .stat-accent::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 56px; height: 56px;
+    border-radius: 0 0.75rem 0 56px;
+    opacity: 0.12;
+    background: currentColor;
+  }
+
+  /* ── Input / form overrides for dark ── */
+  .input-dark {
+    @apply bg-secondary border-border text-foreground placeholder:text-muted-foreground
+           focus:ring-2 focus:ring-primary focus:border-transparent rounded-lg;
+  }
+
+  /* ── Table rows ── */
+  .table-row-hover:hover td {
+    background: hsl(var(--secondary));
+  }
+
+  /* ── Glow button ── */
+  .btn-glow {
+    box-shadow: 0 0 12px hsl(var(--primary) / 0.4);
+  }
+  .btn-glow:hover {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.6);
+  }
+}
+
+@layer utilities {
+  /* Sidebar dark bg */
+  .bg-sidebar {
+    background: #0a1628;
+  }
+
+  /* Subtle grid pattern overlay for page bg */
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Text utilities */
+  .text-success { color: hsl(var(--success-foreground)); }
+  .text-warning { color: hsl(var(--warning-foreground)); }
+  .text-info    { color: hsl(var(--info-foreground)); }
+  .text-danger  { color: hsl(var(--danger-foreground)); }
+
+  .bg-success { background: hsl(var(--success-bg)); }
+  .bg-warning { background: hsl(var(--warning-bg)); }
+  .bg-info    { background: hsl(var(--info-bg)); }
+  .bg-danger  { background: hsl(var(--danger-bg)); }
+}
