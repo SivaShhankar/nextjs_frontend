@@ -5,42 +5,80 @@ import { cn } from "@/lib/utils";
 // ─── Card ────────────────────────────────────────────────────────────────────
 export function Card({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("bg-white rounded-xl border border-gray-100 card-shadow", className)} {...props}>
+    <div
+      className={cn(
+        "bg-white rounded-2xl border border-slate-100 shadow-soft",
+        "transition-all duration-200",
+        className
+      )}
+      {...props}
+    >
       {children}
     </div>
   );
 }
+
 export function CardHeader({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn("flex flex-col gap-1 p-6 pb-4", className)} {...props}>{children}</div>;
 }
+
 export function CardTitle({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn("text-lg font-semibold text-gray-900 leading-tight", className)} {...props}>{children}</h3>;
+  return (
+    <h3 className={cn("text-base font-bold text-slate-900 leading-tight tracking-tight", className)} {...props}>
+      {children}
+    </h3>
+  );
 }
+
 export function CardDescription({ className, children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn("text-sm text-gray-500", className)} {...props}>{children}</p>;
+  return <p className={cn("text-sm text-slate-500", className)} {...props}>{children}</p>;
 }
+
 export function CardContent({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn("p-6 pt-0", className)} {...props}>{children}</div>;
 }
+
 export function CardFooter({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn("flex items-center p-6 pt-0 gap-3", className)} {...props}>{children}</div>;
 }
 
 // ─── Badge ───────────────────────────────────────────────────────────────────
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: "default" | "success" | "warning" | "danger" | "info" | "purple";
+  variant?: "default" | "success" | "warning" | "danger" | "info" | "purple" | "sky";
+  dot?: boolean;
 }
-export function Badge({ className, variant = "default", children, ...props }: BadgeProps) {
-  const variants: Record<string, string> = {
-    default: "bg-gray-100 text-gray-700",
-    success: "bg-green-100 text-green-700",
-    warning: "bg-yellow-100 text-yellow-700",
-    danger: "bg-red-100 text-red-700",
-    info: "bg-blue-100 text-blue-700",
-    purple: "bg-purple-100 text-purple-700",
-  };
+
+const BADGE_VARIANTS: Record<string, string> = {
+  default: "bg-slate-100 text-slate-600 border border-slate-200",
+  success: "bg-emerald-50 text-emerald-700 border border-emerald-100",
+  warning: "bg-amber-50  text-amber-700  border border-amber-100",
+  danger:  "bg-rose-50   text-rose-700   border border-rose-100",
+  info:    "bg-indigo-50 text-indigo-700 border border-indigo-100",
+  purple:  "bg-violet-50 text-violet-700 border border-violet-100",
+  sky:     "bg-sky-50    text-sky-700    border border-sky-100",
+};
+
+const DOT_COLORS: Record<string, string> = {
+  default: "bg-slate-400",
+  success: "bg-emerald-500",
+  warning: "bg-amber-500",
+  danger:  "bg-rose-500",
+  info:    "bg-indigo-500",
+  purple:  "bg-violet-500",
+  sky:     "bg-sky-500",
+};
+
+export function Badge({ className, variant = "default", dot = false, children, ...props }: BadgeProps) {
   return (
-    <span className={cn("inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border", variants[variant], className)} {...props}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold",
+        BADGE_VARIANTS[variant],
+        className
+      )}
+      {...props}
+    >
+      {dot && <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", DOT_COLORS[variant])} />}
       {children}
     </span>
   );
@@ -48,7 +86,13 @@ export function Badge({ className, variant = "default", children, ...props }: Ba
 
 // ─── Spinner ─────────────────────────────────────────────────────────────────
 export function Spinner({ className }: { className?: string }) {
-  return <div className={cn("w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin", className)} />;
+  return (
+    <div className={cn(
+      "w-5 h-5 rounded-full animate-spin shrink-0",
+      "border-2 border-indigo-100 border-t-indigo-600",
+      className
+    )} />
+  );
 }
 
 // ─── Select ──────────────────────────────────────────────────────────────────
@@ -58,14 +102,19 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   options: { label: string; value: string | number }[];
   placeholder?: string;
 }
+
 export function Select({ label, error, options, placeholder, className, ...props }: SelectProps) {
   return (
     <div className="flex flex-col gap-1.5 w-full">
-      {label && <label className="text-sm font-medium text-gray-700">{label}</label>}
+      {label && <label className="text-sm font-semibold text-slate-700">{label}</label>}
       <select
         className={cn(
-          "flex h-10 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50 transition-all",
-          error && "border-red-400",
+          "flex h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2",
+          "text-sm text-slate-900",
+          "focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500",
+          "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-slate-50",
+          "transition-all duration-150",
+          error && "border-rose-400",
           className
         )}
         {...props}
@@ -75,7 +124,7 @@ export function Select({ label, error, options, placeholder, className, ...props
           <option key={opt.value} value={opt.value}>{opt.label}</option>
         ))}
       </select>
-      {error && <p className="text-xs text-red-500">⚠ {error}</p>}
+      {error && <p className="text-xs text-rose-600 font-medium">⚠ {error}</p>}
     </div>
   );
 }
@@ -85,19 +134,23 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
   label?: string;
   error?: string;
 }
+
 export function Textarea({ label, error, className, ...props }: TextareaProps) {
   return (
     <div className="flex flex-col gap-1.5 w-full">
-      {label && <label className="text-sm font-medium text-gray-700">{label}</label>}
+      {label && <label className="text-sm font-semibold text-slate-700">{label}</label>}
       <textarea
         className={cn(
-          "flex min-h-[80px] w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50 transition-all resize-none",
-          error && "border-red-400",
+          "flex min-h-[88px] w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5",
+          "text-sm text-slate-900 placeholder:text-slate-400",
+          "focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500",
+          "disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-150 resize-none",
+          error && "border-rose-400",
           className
         )}
         {...props}
       />
-      {error && <p className="text-xs text-red-500">⚠ {error}</p>}
+      {error && <p className="text-xs text-rose-600 font-medium">⚠ {error}</p>}
     </div>
   );
 }
@@ -107,16 +160,18 @@ interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: "info" | "success" | "warning" | "error";
   title?: string;
 }
+
+const ALERT_STYLES: Record<string, string> = {
+  info:    "bg-indigo-50 border border-indigo-200 text-indigo-800",
+  success: "bg-emerald-50 border border-emerald-200 text-emerald-800",
+  warning: "bg-amber-50  border border-amber-200  text-amber-800",
+  error:   "bg-rose-50   border border-rose-200   text-rose-800",
+};
+
 export function Alert({ variant = "info", title, children, className, ...props }: AlertProps) {
-  const styles: Record<string, string> = {
-    info: "bg-blue-50 border-blue-200 text-blue-800",
-    success: "bg-green-50 border-green-200 text-green-800",
-    warning: "bg-yellow-50 border-yellow-200 text-yellow-800",
-    error: "bg-red-50 border-red-200 text-red-800",
-  };
   return (
-    <div className={cn("rounded-lg border p-4", styles[variant], className)} {...props}>
-      {title && <p className="font-semibold mb-1">{title}</p>}
+    <div className={cn("rounded-xl p-4", ALERT_STYLES[variant], className)} {...props}>
+      {title && <p className="font-bold mb-1">{title}</p>}
       <div className="text-sm">{children}</div>
     </div>
   );
@@ -124,7 +179,7 @@ export function Alert({ variant = "info", title, children, className, ...props }
 
 // ─── Divider ─────────────────────────────────────────────────────────────────
 export function Divider({ className }: { className?: string }) {
-  return <hr className={cn("border-t border-gray-100 my-2", className)} />;
+  return <hr className={cn("border-t border-slate-100 my-3", className)} />;
 }
 
 // ─── Empty State ─────────────────────────────────────────────────────────────
@@ -136,9 +191,13 @@ export function EmptyState({ icon, title, description, action }: {
 }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 gap-3 text-center">
-      {icon && <div className="text-gray-300 text-5xl mb-2">{icon}</div>}
-      <p className="text-gray-800 font-semibold text-lg">{title}</p>
-      {description && <p className="text-gray-400 text-sm max-w-xs">{description}</p>}
+      {icon && (
+        <div className="w-14 h-14 rounded-2xl stat-icon-indigo flex items-center justify-center mb-2 animate-float">
+          <div className="text-white [&>svg]:w-6 [&>svg]:h-6">{icon}</div>
+        </div>
+      )}
+      <p className="font-bold text-slate-900 text-lg">{title}</p>
+      {description && <p className="text-slate-500 text-sm max-w-xs leading-relaxed">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
