@@ -5,8 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/authStore";
 import { cn, getInitials } from "@/lib/utils";
 import {
-  LayoutDashboard, FileText, Users, BarChart3,
-  LogOut, Menu, X, Landmark, Bell, ChevronUp,
+  LayoutDashboard, FileText, Users, BarChart3, ClipboardList,
+  LogOut, Menu, X, Landmark, Bell,
   ShieldCheck, ActivitySquare,
 } from "lucide-react";
 
@@ -15,6 +15,7 @@ const NAV = [
   { href: "/admin/applications", label: "Applications",    icon: FileText },
   { href: "/admin/customers",    label: "Customers",       icon: Users },
   { href: "/admin/analytics",    label: "Analytics",       icon: BarChart3 },
+  { href: "/admin/reports",      label: "Reports",         icon: ClipboardList },
   { href: "/admin/users",        label: "User Management", icon: ShieldCheck, adminOnly: true },
 ];
 
@@ -28,8 +29,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const router   = useRouter();
   const { user, logout, isAuthenticated } = useAuthStore();
-  const [sidebarOpen,    setSidebarOpen]    = useState(false);
-  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (!isAuthenticated) router.replace("/login");
@@ -111,45 +111,29 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </nav>
 
         {/* Profile footer */}
-        <div className="border-t border-slate-100 relative shrink-0 px-3 py-2">
-          <div
-            onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-            className="flex items-center gap-2.5 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors px-2 py-1.5"
-          >
+        <div className="border-t border-slate-100 shrink-0 px-4 py-3">
+          <div className="flex items-center gap-3">
             <img
               src={`https://ui-avatars.com/api/?name=${encodeURIComponent(user.first_name + " " + user.last_name)}&background=EEF2FF&color=4F46E5`}
-              className="h-8 w-8 rounded-full border border-slate-100 shadow-sm shrink-0"
+              className="h-9 w-9 rounded-full border border-slate-100 shadow-sm shrink-0"
               alt="Profile"
             />
-            <div className="flex-1 overflow-hidden">
-              <p className="text-sm font-bold text-slate-900 leading-tight">
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-bold text-slate-900 leading-tight truncate">
                 {user.first_name} {user.last_name}
               </p>
-              <p className="text-[11px] text-slate-400 truncate leading-tight capitalize">{roleLabel}</p>
+              <span className={cn("text-[10px] font-semibold px-1.5 py-0.5 rounded-full capitalize", roleCls)}>
+                {roleLabel}
+              </span>
             </div>
-            <ChevronUp className={cn(
-              "text-slate-300 transition-transform duration-200",
-              profileMenuOpen ? "rotate-0" : "rotate-180"
-            )} style={{ width: "10px", height: "10px" }} />
+            <button
+              onClick={handleLogout}
+              title="Logout"
+              className="shrink-0 p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
           </div>
-
-          {profileMenuOpen && (
-            <div className="absolute bottom-full mb-1 left-3 right-3 bg-white rounded-xl shadow-xl border border-slate-100 p-1 z-50">
-              <div className="px-3 py-2 border-b border-slate-50 mb-1">
-                <span className={cn("text-[10px] font-bold px-2 py-0.5 rounded-full capitalize", roleCls)}>
-                  {roleLabel}
-                </span>
-              </div>
-              <div className="my-1 h-px bg-slate-100" />
-              <button
-                onClick={handleLogout}
-                className="w-full flex items-center gap-2.5 px-3 py-2 text-rose-600 hover:bg-rose-50 rounded-lg text-sm font-medium transition-colors"
-              >
-                <LogOut className="w-3 h-3" />
-                Logout
-              </button>
-            </div>
-          )}
         </div>
       </aside>
 

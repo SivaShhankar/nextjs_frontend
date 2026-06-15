@@ -1,9 +1,6 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-
-// inside the component:
-const fileInputRef = useRef<HTMLInputElement>(null);
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import CustomerLayout from "@/components/layout/CustomerLayout";
@@ -26,6 +23,7 @@ export default function ApplicationDetailPage() {
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const [uploadSuccess, setUploadSuccess] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const load = () => {
     loanApi.myApplication(Number(id))
@@ -86,8 +84,8 @@ export default function ApplicationDetailPage() {
           </Link>
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">{app.loan_type?.name}</h1>
-              <p className="text-gray-500 text-sm mt-0.5">{app.application_number}</p>
+              <h1 className="text-2xl font-bold text-slate-900">{app.loan_type?.name}</h1>
+              <p className="text-slate-500 text-sm mt-0.5">{app.application_number}</p>
             </div>
             <StatusBadge status={app.status as LoanStatus} />
           </div>
@@ -104,15 +102,15 @@ export default function ApplicationDetailPage() {
                   return (
                     <div key={step} className="flex items-center flex-1">
                       <div className="flex flex-col items-center gap-1.5">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-all ${done ? "bg-blue-600 border-blue-600 text-white" : "bg-white border-gray-200 text-gray-400"} ${active ? "ring-2 ring-blue-200" : ""}`}>
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-all ${done ? "bg-indigo-600 border-indigo-600 text-white" : "bg-white border-slate-200 text-slate-400"} ${active ? "ring-2 ring-indigo-200" : ""}`}>
                           {done && i < currentStep ? <CheckCircle2 className="w-4 h-4" /> : i + 1}
                         </div>
-                        <span className="text-xs text-gray-500 whitespace-nowrap capitalize">
+                        <span className="text-xs text-slate-500 whitespace-nowrap capitalize">
                           {step.replace("_", " ")}
                         </span>
                       </div>
                       {i < statusSteps.length - 1 && (
-                        <div className={`h-0.5 flex-1 mx-1 mb-5 transition-all ${i < currentStep ? "bg-blue-600" : "bg-gray-200"}`} />
+                        <div className={`h-0.5 flex-1 mx-1 mb-5 transition-all ${i < currentStep ? "bg-indigo-600" : "bg-slate-200"}`} />
                       )}
                     </div>
                   );
@@ -167,18 +165,18 @@ export default function ApplicationDetailPage() {
                 { label: "Last Updated", value: formatDateTime(app.updated_at) },
               ].map(({ label, value }) => (
                 <div key={label}>
-                  <p className="text-xs text-gray-500 mb-0.5">{label}</p>
-                  <p className="font-semibold text-gray-900">{value}</p>
+                  <p className="text-xs text-slate-500 mb-0.5">{label}</p>
+                  <p className="font-semibold text-slate-900">{value}</p>
                 </div>
               ))}
               <div className="col-span-2">
-                <p className="text-xs text-gray-500 mb-0.5">Purpose</p>
-                <p className="font-semibold text-gray-900">{app.purpose || "—"}</p>
+                <p className="text-xs text-slate-500 mb-0.5">Purpose</p>
+                <p className="font-semibold text-slate-900">{app.purpose || "—"}</p>
               </div>
               {app.remarks && (
                 <div className="col-span-2">
-                  <p className="text-xs text-gray-500 mb-0.5">Officer Remarks</p>
-                  <p className="font-semibold text-gray-900">{app.remarks}</p>
+                  <p className="text-xs text-slate-500 mb-0.5">Officer Remarks</p>
+                  <p className="font-semibold text-slate-900">{app.remarks}</p>
                 </div>
               )}
             </div>
@@ -193,9 +191,9 @@ export default function ApplicationDetailPage() {
                 {app.assigned_officer.first_name[0]}{app.assigned_officer.last_name[0]}
               </div>
               <div>
-                <p className="text-xs text-gray-500">Assigned Loan Officer</p>
-                <p className="font-semibold text-gray-900">{app.assigned_officer.first_name} {app.assigned_officer.last_name}</p>
-                <p className="text-xs text-gray-500">{app.assigned_officer.email}</p>
+                <p className="text-xs text-slate-500">Assigned Loan Officer</p>
+                <p className="font-semibold text-slate-900">{app.assigned_officer.first_name} {app.assigned_officer.last_name}</p>
+                <p className="text-xs text-slate-500">{app.assigned_officer.email}</p>
               </div>
             </CardContent>
           </Card>
@@ -206,51 +204,51 @@ export default function ApplicationDetailPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Documents</CardTitle>
-<>
-  <input
-    ref={fileInputRef}
-    type="file"
-    className="hidden"
-    accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
-    onChange={handleUpload}
-  />
-  <Button
-    size="sm"
-    variant="outline"
-    disabled={uploading}
-    onClick={() => fileInputRef.current?.click()}
-  >
-    {uploading
-      ? <span className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
-      : <Upload className="w-4 h-4" />}
-    Upload
-  </Button>
-</>
+              <>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  className="hidden"
+                  accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+                  onChange={handleUpload}
+                />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={uploading}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  {uploading
+                    ? <span className="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                    : <Upload className="w-4 h-4" />}
+                  Upload
+                </Button>
+              </>
             </div>
           </CardHeader>
           <CardContent>
             {uploadError && <Alert variant="error" className="mb-3">{uploadError}</Alert>}
             {uploadSuccess && <Alert variant="success" className="mb-3">{uploadSuccess}</Alert>}
             {!app.documents?.length ? (
-              <div className="text-center py-8 text-gray-400">
+              <div className="text-center py-8 text-slate-400">
                 <FileText className="w-8 h-8 mx-auto mb-2 opacity-40" />
                 <p className="text-sm">No documents uploaded yet</p>
               </div>
             ) : (
               <div className="space-y-2">
                 {app.documents.map((doc) => (
-                  <div key={doc.id} className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 border border-gray-100">
-                    <FileText className="w-5 h-5 text-blue-500 shrink-0" />
+                  <div key={doc.id} className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                    <FileText className="w-5 h-5 text-indigo-500 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-900 truncate">{doc.document_name}</p>
-                      <p className="text-xs text-gray-500">{formatFileSize(doc.file_size)} · {formatDate(doc.uploaded_at)}</p>
+                      <p className="text-sm font-medium text-slate-900 truncate">{doc.document_name}</p>
+                      <p className="text-xs text-slate-500">{formatFileSize(doc.file_size)} · {formatDate(doc.uploaded_at)}</p>
                     </div>
                     {doc.is_verified ? (
-                      <BadgeCheck className="w-4 h-4 text-green-500 shrink-0" />
+                      <BadgeCheck className="w-4 h-4 text-emerald-500 shrink-0" />
                     ) : (
-                      <Clock className="w-4 h-4 text-yellow-500 shrink-0" />
+                      <Clock className="w-4 h-4 text-amber-500 shrink-0" />
                     )}
-                    <button onClick={() => handleDeleteDoc(doc.id)} className="p-1 hover:text-red-500 transition-colors text-gray-400">
+                    <button onClick={() => handleDeleteDoc(doc.id)} className="p-1 hover:text-rose-500 transition-colors text-slate-400">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -268,20 +266,20 @@ export default function ApplicationDetailPage() {
               {(app.status_history || []).map((h, i) => (
                 <div key={h.id} className="flex gap-3">
                   <div className="flex flex-col items-center">
-                    <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${i === 0 ? "bg-blue-600" : "bg-gray-200"}`}>
+                    <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${i === 0 ? "bg-indigo-600" : "bg-slate-200"}`}>
                       {h.to_status === "approved" ? <CheckCircle2 className="w-3.5 h-3.5 text-white" /> :
                        h.to_status === "rejected" ? <XCircle className="w-3.5 h-3.5 text-white" /> :
                        <Clock className="w-3.5 h-3.5 text-white" />}
                     </div>
-                    {i < (app.status_history?.length || 0) - 1 && <div className="w-0.5 flex-1 bg-gray-100 my-1" />}
+                    {i < (app.status_history?.length || 0) - 1 && <div className="w-0.5 flex-1 bg-slate-100 my-1" />}
                   </div>
                   <div className="pb-3 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-semibold text-gray-900 capitalize">{h.to_status.replace("_", " ")}</p>
+                      <p className="text-sm font-semibold text-slate-900 capitalize">{h.to_status.replace("_", " ")}</p>
                       <StatusBadge status={h.to_status as LoanStatus} />
                     </div>
-                    {h.remarks && <p className="text-xs text-gray-500 mt-0.5">{h.remarks}</p>}
-                    <p className="text-xs text-gray-400 mt-0.5">{formatDateTime(h.created_at)}</p>
+                    {h.remarks && <p className="text-xs text-slate-500 mt-0.5">{h.remarks}</p>}
+                    <p className="text-xs text-slate-400 mt-0.5">{formatDateTime(h.created_at)}</p>
                   </div>
                 </div>
               ))}
